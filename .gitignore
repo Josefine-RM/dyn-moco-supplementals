@@ -1,0 +1,7 @@
+
+data/*
+!data/.gitkeep
+*.json
+!.zenodo.json
+.DS_Store
+__pycache__/

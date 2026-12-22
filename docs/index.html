@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Supplementary material – motion-compensated dynamic PET</title>
+<style>
+:root{--bg:#fff;--fg:#222;--mut:#666;--card:#fafafa;--bd:#ddd;--corronal:#000000;--sagittal:#000000}
+@media(prefers-color-scheme:dark){:root{--bg:#1b1b1f;--fg:#e6e6e6;--mut:#a0a0a0;--card:#232329;--bd:#3a3a42;--corronal:#b08ce2;--sagittal:#7ab88a}}
+body{margin:0 auto;max-width:1100px;padding:24px 16px;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,sans-serif}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:18px;margin:32px 0 8px;border-bottom:1px solid var(--bd);padding-bottom:4px}
+.mut{color:var(--mut)}a{color:inherit}.btn{display:inline-block;padding:8px 16px;border:1px solid var(--bd);border-radius:6px;background:var(--card);text-decoration:none;font-weight:600}
+.case{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:12px;margin:14px 0}.case h3{margin:0 0 4px;font-size:16px}
+.pair{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0}.pair figure{flex:1 1 320px;margin:0}
+figcaption{font-weight:600;margin-bottom:4px}video{width:100%;border-radius:4px;background:#000}
+.miss{padding:30px 10px;text-align:center;border:1px dashed var(--bd);color:var(--mut)}button{font:inherit;padding:3px 10px;cursor:pointer}
+</style></head><body>
+<h1>Motion Compensation Improves Lesion Quantification, Parametric Imaging, and Kinetic Model Selection in Dynamic Whole-Body [¹⁸F]FDG PET</h1>
+<div class="mut">Supplementary material · Josefine R. Madsen, André H. Dias, Lars C. Gormsen, Mikkel H. Vendelbo, Anders B. Rodell, David Pigg, Noah Birge, Joshua Schaefferkoetter, Paul Schleyer, Bruce Spottiswoode, Ole L. Munk · [To be published] · [DOI]</div>
+<p>This page accompanies the article and provides (1) an interactive dashboard of the kinetic modelling, model selection and lesion-motion analyses, and (2) example dynamic PET series before and after interframe motion compensation.</p>
+
+<h2>Interactive dashboard</h2>
+<p>Patlak and Logan parameters, AIC-based model selection and lesion trajectories for all lesions, with and without motion compensation.</p>
+<a class="btn" href="dashboard.html" style="background-color: #83c285; color: white;">
+    Open the dashboard
+</a>
+
+<h2>Dynamic PET series</h2>
+<p class="mut">Each pair shows the same dynamic series reconstructed without (Standard) and with (MC) interframe motion compensation.</p>
+<div id="cases"></div>
+
+<script>
+/* Edit this list to match the files placed in docs/videos/. */
+const CASES=[
+ {title:"Patient 6 – Lunger cancer, lesions 17-27",text:"",coronal:"videos/Patient_06_coronal.mp4",sagittal:"videos/Patient_06_sagittal.mp4"},
+ {title:"Patient 11 – Colon cancer, lesion 50",text:"",coronal:"videos/Patient_11_coronal.mp4",sagittal:"videos/Patient_11_sagittal.mp4"},
+ {title:"Patient 17 – Inf./inflam., lesions 66-78",text:"",coronal:"videos/Patient_17_coronal.mp4",sagittal:"videos/Patient_17_sagittal.mp4"},
+ {title:"Patient 21 – Colon cancer, lesions 94-97",text:"",coronal:"videos/Patient_21_coronal.mp4",sagittal:"videos/Patient_21_sagittal.mp4"},
+ {title:"Patient 30 – Inf./inflam., lesions 140-142",text:"",coronal:"videos/Patient_30_coronal.mp4",sagittal:"videos/Patient_30_sagittal.mp4"},
+];
+const box=document.getElementById('cases');
+CASES.forEach((c,i)=>{const d=document.createElement('div');d.className='case';
+ d.innerHTML=`<h3>${c.title}</h3><div class="mut">${c.text}</div><div class="pair">
+ <figure><figcaption style="color:var(--corronal)">Coronal view</figcaption><video controls loop muted playsinline preload="metadata" src="${c.coronal}"></video></figure>
+ <figure><figcaption style="color:var(--sagittal)">Sagittal view</figcaption><video controls loop muted playsinline preload="metadata" src="${c.sagittal}"></video></figure></div>
+ <button data-a="play">Play both</button> <button data-a="pause">Pause both</button> <button data-a="restart">Restart both</button>`;
+ box.appendChild(d);const v=d.querySelectorAll('video');
+ v.forEach(x=>x.addEventListener('error',()=>{const m=document.createElement('div');m.className='miss';m.textContent='Video not found: '+x.getAttribute('src');x.replaceWith(m)}));
+ d.querySelectorAll('button').forEach(b=>b.onclick=()=>{const vs=d.querySelectorAll('video');vs.forEach(x=>{if(b.dataset.a==='play')x.play();else if(b.dataset.a==='pause')x.pause();else{x.currentTime=0;x.play()}})})});
+</script>
+<h2>Citation and contact</h2>
+<p class="mut">[Full citation]. Contact: [name, e-mail]. Source code and documentation: [link to repository].</p>
+</body></html>

@@ -1,0 +1,15 @@
+{
+  "title": "Motion Compensation Improves Lesion Quantification, Para-metric Imaging, and Kinetic Model Selection in Dynamic Whole-Body [¹⁸F]FDG PET: supplementary material",
+  "upload_type": "dataset",
+  "description": "Interactive dashboard (kinetic modelling, Patlak/Logan model selection and lesion trajectories) and example dynamic PET videos with and without interframe motion compensation.",
+  "creators": [
+    {"name": "Madsen, Josefine Rosenskjold", "affiliation": "Department of Nuclear Medicine, Aarhus University Hospital", "orcid": "0009-0007-9294-0399"}
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "keywords": ["dynamic PET", "motion compensation", "parametric imaging", "kinetic modelling", "Patlak", "Logan", "Akaike information criterion"],
+  "related_identifiers": [
+    {"identifier": "https://Josefine-RM.github.io/dyn-moco_model-selection_supplementals/", "relation": "isDocumentedBy", "scheme": "url"},
+    {"identifier": "[article DOI, once available]", "relation": "isSupplementTo", "scheme": "doi"}
+  ]
+}
