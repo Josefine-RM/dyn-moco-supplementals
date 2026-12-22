@@ -27,6 +27,7 @@ td:first-child,th:first-child{text-align:left}#tip{position:fixed;pointer-events
 <label><input type="checkbox" id="cb0" checked> I&amp;I (<span id="c0">0</span>)</label>
 <label><input type="checkbox" id="cb1" checked> Cancer (<span id="c1">0</span>)</label>
 <label>Paired test <select id="tt"><option value="t">Paired t-test</option><option value="w">Wilcoxon signed-rank</option></select></label>
+<button id="ld">Load JSON…</button><input type="file" id="fi" accept=".json,application/json" hidden>
 <span id="n" class="mut"></span><span id="demo" class="warn"></span></div>
 <div class="tabs"><button data-t="kin" class="act">Kinetic modelling &amp; model selection</button><button data-t="trj">Movement / trajectories</button></div>
 <section id="kinw"><div class="mut" style="margin-bottom:6px">ΔAIC = AIC<sub>Logan</sub> − AIC<sub>Patlak</sub> (negative favours Logan, positive favours Patlak). Hover to link points across plots; click to inspect.</div><div id="kin" class="grid"></div></section>
