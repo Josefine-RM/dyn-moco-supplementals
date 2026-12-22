@@ -3,13 +3,37 @@
   "upload_type": "dataset",
   "description": "Interactive dashboard (kinetic modelling, Patlak/Logan model selection and lesion trajectories) and example dynamic PET videos with and without interframe motion compensation.",
   "creators": [
-    {"name": "Madsen, Josefine Rosenskjold", "affiliation": "Department of Nuclear Medicine, Aarhus University Hospital", "orcid": "0009-0007-9294-0399"}
+    {"name": "Madsen, Josefine Rosenskjold", 
+    "affiliation": "Department of Nuclear Medicine, Aarhus University Hospital", 
+    "orcid": "0009-0007-9294-0399"},
+    {"name": "Dias, André H.", 
+    "affiliation": "Department of Nuclear Medicine, Aarhus University Hospital", 
+    "orcid": "0000-0003-3184-3468"},
+    {"name": "Gormsen, Lars C.", 
+    "affiliation": "Department of Nuclear Medicine, Aarhus University Hospital", 
+    "orcid": "0000-0002-0144-1305"},
+    {"name": "Vendelbo, Mikkel H.", 
+    "affiliation": "Department of Nuclear Medicine, Aarhus University Hospital", 
+    "orcid": "0000-0003-0431-2522"},
+    {"name": "Rodell, Anders B.", 
+    "affiliation": "Siemens Healthcare A/S, Aarhus, Denmark"},
+    {"name": "Pigg, David", 
+    "affiliation": "Siemens Medical Solutions USA, Inc., Knoxville, TN, United States of America."},
+    {"name": "Schaefferkoetter, Joshua", 
+    "affiliation": "Siemens Medical Solutions USA, Inc., Knoxville, TN, United States of America."},
+    {"name": "Schleyer, Paul", 
+    "affiliation": "Siemens Medical Solutions USA, Inc., Knoxville, TN, United States of America."},
+    {"name": "Spottiswoode, Bruce", 
+    "affiliation": "Siemens Medical Solutions USA, Inc., Knoxville, TN, United States of America."},
+    {"name": "Munk, Ole L.", 
+    "affiliation": "Department of Nuclear Medicine, Aarhus University Hospital", 
+    "orcid": "0000-0002-7232-5088"}
   ],
   "license": "cc-by-4.0",
   "access_right": "open",
   "keywords": ["dynamic PET", "motion compensation", "parametric imaging", "kinetic modelling", "Patlak", "Logan", "Akaike information criterion"],
   "related_identifiers": [
-    {"identifier": "https://Josefine-RM.github.io/dyn-moco_model-selection_supplementals/", "relation": "isDocumentedBy", "scheme": "url"},
+    {"identifier": "https://Josefine-RM.github.io//dyn-moco-supplementals/", "relation": "isDocumentedBy", "scheme": "url"},
     {"identifier": "[article DOI, once available]", "relation": "isSupplementTo", "scheme": "doi"}
   ]
 }

@@ -2,9 +2,9 @@
 
 Supplementary material for:
 
-> [Authors]. **Motion Compensation Improves Lesion Quantification, Parametric Imaging, and Kinetic Model Selection in Dynamic Whole-Body [¹⁸F]FDG PET.** *[Journal]* [Year];[Volume]:[Pages]. [DOI]
+> Josefine R. Madsen, André H. Dias, Lars C. Gormsen, Mikkel H. Vendelbo, Anders B. Rodell, David Pigg, Noah Birge, Joshua Schaefferkoetter, Paul Schleyer, Bruce Spottiswoode, Ole L. Munk. **Motion Compensation Improves Lesion Quantification, Parametric Imaging, and Kinetic Model Selection in Dynamic Whole-Body [¹⁸F]FDG PET.** *[Journal]* [Year];[Volume]:[Pages]. [DOI]
 
-**Live version:** https:/Josefine-RM.github.io/dyn-moco_model-selection_supplementals/
+**Live version:** https:/Josefine-RM.github.io/dyn-moco-supplementals/
 
 ---
 
@@ -57,7 +57,7 @@ Lesion centre-of-mass trajectories are shown for the Standard and MC reconstruct
 
 ## Videos
 
-The videos in `docs/videos/` show [describe: the same dynamic series reconstructed with and without motion compensation, frames shown, orientation, display window, colour map, frame durations and playback speed].
+The videos in `docs/videos/` show the 5 examples of dynamic series reconstructed with and without motion compensation in coronal and sagittal view.
 
 ## Data availability
 
@@ -70,5 +70,7 @@ Code and dashboard: MIT License. Data and videos: CC BY 4.0.
 ## Contact
 
 Josefine Rosenskjold Madsen
+
 Department of Nuclear Medicin, Aarhus University Hospital
+
 jrm@clin.au.dk

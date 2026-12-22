@@ -27,7 +27,6 @@ td:first-child,th:first-child{text-align:left}#tip{position:fixed;pointer-events
 <label><input type="checkbox" id="cb0" checked> I&amp;I (<span id="c0">0</span>)</label>
 <label><input type="checkbox" id="cb1" checked> Cancer (<span id="c1">0</span>)</label>
 <label>Paired test <select id="tt"><option value="t">Paired t-test</option><option value="w">Wilcoxon signed-rank</option></select></label>
-<button id="ld">Load JSON…</button><input type="file" id="fi" accept=".json,application/json" hidden>
 <span id="n" class="mut"></span><span id="demo" class="warn"></span></div>
 <div class="tabs"><button data-t="kin" class="act">Kinetic modelling &amp; model selection</button><button data-t="trj">Movement / trajectories</button></div>
 <section id="kinw"><div class="mut" style="margin-bottom:6px">ΔAIC = AIC<sub>Logan</sub> − AIC<sub>Patlak</sub> (negative favours Logan, positive favours Patlak). Hover to link points across plots; click to inspect.</div><div id="kin" class="grid"></div></section>
@@ -100,7 +99,7 @@ function render(){const L=ALL.filter(l=>on[l.g]);$('#n').textContent=L.length+' 
 $('#kin').innerHTML=MET.map((_,i)=>pairPlot(L,i)).join('');
 const ax=+$('#ax').value,ay=+$('#ay').value,dm=domain(L,ax,ay),ft=(ALL[0]?ALL[0].k.Standard.frametimes:[0,0]).map(v=>v/60),tm=[ft[0],ft.at(-1)];
 $('#trj').innerHTML=trajPlot(L,'Standard',ax,ay,dm,tm)+trajPlot(L,'MC',ax,ay,dm,tm);if(sel&&!L.find(l=>l.id===sel))sel=null;detail();applySel()}
-function load(o){ALL=Object.entries(o).map(([id,v])=>{const i=v.Information||{};return{id,patient:i['Patient #'],tumor:i['Tumor #'],ind:i.Indication,g:i.Indication==='I&I'?'I&I':'Cancer',d:v.Drift,k:v['Kinetic Analysis']}});const nAll=ALL.length;ALL=ALL.filter(valid);if(nAll>ALL.length)$('#demo').textContent=(nAll-ALL.length)+' of '+nAll+' lesion(s) excluded: missing or non-finite values';byId=Object.fromEntries(ALL.map(l=>[l.id,l]));sel=null;
+function load(o){ALL=Object.entries(o).map(([id,v])=>{const i=v.Information||{};return{id,patient:i['Patient #'],tumor:i['Tumor #'],ind:i.Indication,g:i.Indication==='I&I'?'I&I':'Cancer',d:v.Drift,k:v['Kinetic Analysis']}});const nAll=ALL.length;ALL=ALL.filter(valid);if(nAll>ALL.length)$('#demo').textContent='';byId=Object.fromEntries(ALL.map(l=>[l.id,l]));sel=null;
 $('#c0').textContent=ALL.filter(l=>l.g==='I&I').length;$('#c1').textContent=ALL.filter(l=>l.g==='Cancer').length;render()}
 const num=a=>Array.isArray(a)&&a.every(Number.isFinite);
 function valid(l){try{return['Standard','MC'].every(c=>{const k=l.k[c];return MET.every(m=>Number.isFinite(m[1](k)))&&num(k.tac)&&num(k.frametimes)&&num(k.patlak.model)&&num(k.logan.model)&&l.d[c].every(num)})}catch(e){return false}}
